@@ -6,6 +6,8 @@ int id[100];
 string emri[100];
 string mbiemri[100];
 int numri = 0;
+int notat[100][10];
+int nrNotave[100]={0};
 
 void regjistroStudentin() {
     string emriRi, mbiemriRi;
@@ -47,6 +49,63 @@ void kerkoStudentin() {
         cout << "Studenti nuk u gjet." << endl;
     }
 }
+void menaxhoNotat() {
+    int idKerko;
+    bool gjetur = false;
+
+    cout << "ID e studentit per notat: ";
+    cin >> idKerko;
+
+    for (int i = 0; i < numri; i++) {
+        if (id[i] == idKerko) {
+            gjetur = true;
+            cout << "Studenti: " << emri[i] << " " << mbiemri[i] << endl;
+
+    int opsioni;
+    cout << "1. Shto note te re" << endl;
+    cout << "2. Shfaq notat e studentit" << endl;
+    cout << "Zgjedhja: ";
+    cin >> opsioni;
+
+        if (opsioni == 1) {
+        if (nrNotave[i] < 10) {
+         int notaRe;
+            cout << "Shkruaj noten (5 - 10): ";
+            cin >> notaRe;
+
+        if (notaRe >= 5 && notaRe <= 10) {
+            notat[i][nrNotave[i]] = notaRe;
+            nrNotave[i]++;
+            cout << "Nota u shtua me sukses!" << endl;
+         } else {
+           cout << "Note e pavlefshme! Duhet te jete nga 5 deri ne 10." << endl;
+         }
+        } else {
+           cout << "Ky student ka arritur limitin prej 10 notash." << endl;
+        }
+        } 
+            else if (opsioni == 2) {
+             if (nrNotave[i] == 0) {
+            cout << "Ky student nuk ka asnje note te regjistruar." << endl;
+        } else {
+            cout << "Notat: ";
+            for (int j = 0; j < nrNotave[i]; j++) {
+            cout << notat[i][j] << " ";
+        }
+            cout << endl;
+        }
+        } 
+            else {
+            cout << "Zgjedhje e pavlefshme!" << endl;
+            }
+        }
+    }
+
+    if (gjetur == false) {
+        cout << "Studenti nuk u gjet." << endl;
+    }
+}
+
 int main() {
     int zgjedhja = -1;
 
@@ -55,7 +114,7 @@ int main() {
         cout << "---- MENAXHIMI I STUDENTEVE ----" << endl;
         cout << "1. Regjistro student" << endl;
         cout << "2. Kerko student" << endl;
-        // Pjesa 2: shto ketu opsionin 3 ne menu
+        cout << "3. Shto dhe shfaq notat" << endl;
         // Pjesa 3: shto ketu opsionin 4 ne menu
         // Pjesa 4: shto ketu opsionin 5 ne menu
         cout << "0. Dil" << endl;
@@ -68,7 +127,9 @@ int main() {
         else if (zgjedhja == 2) {
             kerkoStudentin();
         }
-        // Pjesa 2: shto ketu else if (zgjedhja == 3) { ... }
+        else if (zgjedhja == 3) {
+    menaxhoNotat();
+       }
         // Pjesa 3: shto ketu else if (zgjedhja == 4) { ... }
         // Pjesa 4: shto ketu else if (zgjedhja == 5) { ... }
         else if (zgjedhja != 0) {
