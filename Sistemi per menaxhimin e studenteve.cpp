@@ -153,7 +153,7 @@ int main() {
         cout << "2. Kerko student" << endl;
         cout << "3. Shto dhe shfaq notat" << endl;
         cout << "4.Llogarit mesataren" << endl;
-        // Pjesa 3: shto ketu opsionin 4 ne menu
+        
         // Pjesa 4: shto ketu opsionin 5 ne menu
         cout << "0. Dil" << endl;
         cout << "Zgjedhja: ";
@@ -169,7 +169,7 @@ int main() {
     menaxhoNotat();
        }
        
-        // Pjesa 3: shto ketu else if (zgjedhja == 4) { ... }
+       
         else if (zgjedhja == 4) {
             llogaritMesataren();
         }
