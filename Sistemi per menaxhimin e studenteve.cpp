@@ -168,10 +168,11 @@ int main() {
         else if (zgjedhja == 3) {
     menaxhoNotat();
        }
+       
+        // Pjesa 3: shto ketu else if (zgjedhja == 4) { ... }
         else if (zgjedhja == 4) {
             llogaritMesataren();
         }
-        // Pjesa 3: shto ketu else if (zgjedhja == 4) { ... }
         
         // Pjesa 4: shto ketu else if (zgjedhja == 5) { ... }
         else if (zgjedhja != 0) {
