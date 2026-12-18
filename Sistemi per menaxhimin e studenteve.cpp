@@ -106,6 +106,43 @@ void menaxhoNotat() {
     }
 }
 
+void llogaritMesataren() {
+    int idKerko;
+    bool gjetur = false;
+
+    cout << "ID e studentit: ";
+    cin >> idKerko;
+
+    for (int i = 0; i < numri; i++) {
+        if (id[i] == idKerko) {
+            gjetur = true;
+
+            cout << "Studenti: " << emri[i] << " "
+                << mbiemri[i] << endl;
+
+            if (nrNotave[i] == 0) {
+                cout << "Studenti nuk ka nota te regjistruara." << endl;
+            }
+            else {
+                int shuma = 0;
+
+                for (int j = 0; j < nrNotave[i]; j++) {
+                    shuma += notat[i][j];
+                }
+
+                double mesatarja = (double)shuma / nrNotave[i];
+
+                cout << "Mesatarja e studentit eshte: "
+                    << mesatarja << endl;
+            }
+        }
+    }
+
+    if (gjetur == false) {
+        cout << "Studenti nuk u gjet." << endl;
+    }
+}
+
 int main() {
     int zgjedhja = -1;
 
@@ -115,6 +152,7 @@ int main() {
         cout << "1. Regjistro student" << endl;
         cout << "2. Kerko student" << endl;
         cout << "3. Shto dhe shfaq notat" << endl;
+        cout << "4.Llogarit mesataren" << endl;
         // Pjesa 3: shto ketu opsionin 4 ne menu
         // Pjesa 4: shto ketu opsionin 5 ne menu
         cout << "0. Dil" << endl;
@@ -130,12 +168,18 @@ int main() {
         else if (zgjedhja == 3) {
     menaxhoNotat();
        }
+        else if (zgjedhja == 4) {
+            llogaritMesataren();
+        }
         // Pjesa 3: shto ketu else if (zgjedhja == 4) { ... }
+        
         // Pjesa 4: shto ketu else if (zgjedhja == 5) { ... }
         else if (zgjedhja != 0) {
             cout << "Zgjedhje e pavlefshme!" << endl;
         }
     }
 
+   
+   
     return 0;
 }
