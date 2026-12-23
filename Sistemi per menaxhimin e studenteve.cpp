@@ -147,7 +147,6 @@ void gjejStudentinMeTeMire() {
     double mesatarjaMax = 0;
     bool kaNota = false;
 
-    // Gjej mesataren me te larte (studentet pa nota nuk merren parasysh)
     for (int i = 0; i < numri; i++) {
         if (nrNotave[i] > 0) {
             int shuma = 0;
@@ -172,7 +171,6 @@ void gjejStudentinMeTeMire() {
 
     cout << "Mesatarja me e larte eshte: " << mesatarjaMax << endl;
 
-    // Shfaq te gjithe studentet qe e kane kete mesatare
     for (int i = 0; i < numri; i++) {
         if (nrNotave[i] > 0) {
             int shuma = 0;
